@@ -1,0 +1,12 @@
+.evidence-container {
+  container-type: inline-size;
+  min-height: 100dvh;
+  padding: 1.5rem;
+}
+.evidence-content { max-width: 70rem; margin: 0 auto; }
+.evidence-content label { display: block; margin-bottom: .4rem; }
+.evidence-content select, .evidence-pager button { min-width: 44px; min-height: 44px; padding: .5rem .75rem; }
+.evidence-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 0; margin: 1.5rem 0; list-style: none; }
+.evidence-grid li { display: flex; flex-direction: column; gap: .5rem; padding: 1rem; border: 1px solid currentColor; border-radius: 12px; }
+.evidence-pager { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+@container (min-width: 600px) { .evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
