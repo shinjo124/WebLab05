@@ -22,6 +22,8 @@ every task = 1 atomic commit, tests first, run tests + lint before commit.
 | 7 | polish, verify, deploy, audit | T19-T22 | hosting |
 
 dependency order: T01 > T02 > T03 > T04 > T05 > T06 > T07 > T08 > T09 > T10 > T11 > T12 > T13 > T14 > T15 > T16 > T17 > T18 > T19 > T20 > T21 > T22.
+
+Sprint 1 status: T01 needs `.env.*` ignore coverage; T03 needs the dispatch-only render check; T04 needs an out-of-range pagination test; T05 needs the manual Profiler and browser checks. See the README verification checklist.
 sprint 1 (T03-T05) is frontend only and can start right after T02.
 
 ---
@@ -42,14 +44,14 @@ all values go in `.env` only. never commit them.
 
 ## phase 1: repo and scaffold
 
-### T01 repo and docs `[ ]`
+### T01 repo and docs `[~]`
 - scope: `git init lab5`; add `project-rules.md`, `TASK_DECOMPOSITION.md`, `AI_FAILURE_AUDIT.md` (headings: prompt, wrong output, root cause, fix), `.env.example` (empty keys), `.gitignore`
 - acceptance:
   - `.gitignore` covers `.env`, `.env.*`, `node_modules`, `dist`, `*serviceAccount*.json`
   - `git status` clean, no secrets
 - commit: `chore: init lab5 repo`
 
-### T02 scaffold `[ ]`
+### T02 scaffold `[x]`
 - scope: vite react 19 client, vitest, testing library, tailwind, lucide-react; `server/` with express 5, mongoose 8, cors, dotenv, vitest, supertest
 - acceptance:
   - `npm run dev`, `npm run server`, `npm test` all run
@@ -60,7 +62,7 @@ all values go in `.env` only. never commit them.
 
 ## phase 2: state and derived ui (sprint 1)
 
-### T03 split context `[ ]`
+### T03 split context `[~]`
 - scope: `src/context/AppProvider.jsx` with pure `appReducer`, `AppStateContext` + `AppDispatchContext`, `useAppState`, `useAppDispatch`; state `{ theme, activeRoom, evidenceList, filterTag, currentPage, pageSize }`; one effect `[state.theme]` for `dataset.theme`
 - acceptance:
   - unit test for every action
@@ -68,14 +70,14 @@ all values go in `.env` only. never commit them.
   - dispatch-only consumer does not re-render on state change
 - commit: `feat: split context with pure reducer`
 
-### T04 derived grid `[ ]`
+### T04 derived grid `[~]`
 - scope: `EvidenceGrid.jsx` filter by tag + paginate with `useMemo`; pager buttons; empty state; 12 seed items in `src/data`; `100dvh`, `@container`, 44px targets
 - acceptance:
   - no `useEffect` for slicing, no stored slices, `key={_id}`
   - tests: filter, page count (`|| 1`), empty state, out-of-range page
 - commit: `feat: derived pagination grid`
 
-### T05 dashboard shell `[ ]`
+### T05 dashboard shell `[~]`
 - scope: `ThemeToggle` + `EvidenceGrid` + pager inside `AppProvider`, responsive layout
 - acceptance:
   - react devtools profiler: `ThemeToggle` does not render on page change (manual check)

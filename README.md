@@ -94,13 +94,13 @@ No `.env` is needed for the current local seed-data dashboard or the health endp
 | check | how | result |
 |---|---|---|
 | reducer actions and dashboard tests | `npm test` | 14 tests passed on the latest check |
-| no `useEffect` slicing or stored slices | code review of `EvidenceGrid.jsx` | `[ ]` |
+| no `useEffect` slicing or stored slices | code review of `EvidenceGrid.jsx` | `[x]` |
 | stable `_id` keys, no console key warnings | browser console | `[ ]` |
-| `ThemeToggle` idle on page change | react devtools profiler: change page, no render | `[ ]` |
+| `ThemeToggle` idle on page change | automated render test | `[x]` (DevTools Profiler check pending) |
 | dispatch-only component idle on data change | react devtools profiler | `[ ]` |
 | empty filter shows empty state | manual | `[ ]` |
 | layout works at mobile width, targets >= 44px | devtools responsive mode | `[ ]` |
-| at least 2 atomic commits | `git log --oneline` | `[ ]` |
+| at least 2 atomic commits | `git log --oneline` | `[x]` |
 
 tick each box only after checking it for real.
 
