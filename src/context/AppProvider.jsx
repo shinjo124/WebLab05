@@ -1,9 +1,10 @@
+import { evidenceSeed } from '../data/evidenceSeed.js';
 import { createContext, useContext, useEffect, useReducer } from 'react';
 
 export const initialState = {
   theme: 'dark',
   activeRoom: null,
-  evidenceList: [],
+  evidenceList: evidenceSeed,
   filterTag: '',
   currentPage: 1,
   pageSize: 6,

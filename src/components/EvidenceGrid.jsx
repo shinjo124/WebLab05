@@ -1,19 +1,18 @@
-import { useMemo, useState } from 'react';
-import { evidenceSeed } from '../data/evidenceSeed.js';
+import { useMemo } from 'react';
+import { useAppDispatch, useAppState } from '../context/AppProvider.jsx';
 import './EvidenceGrid.css';
 
-const PAGE_SIZE = 6;
-
-export default function EvidenceGrid({ items = evidenceSeed }) {
-  const [tag, setTag] = useState('');
-  const [page, setPage] = useState(1);
-  const tags = useMemo(() => [...new Set(items.map((item) => item.tag))], [items]);
-  const filtered = useMemo(() => items.filter((item) => !tag || item.tag === tag), [items, tag]);
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+export default function EvidenceGrid({ items }) {
+  const { evidenceList, filterTag: tag, currentPage: page, pageSize } = useAppState();
+  const dispatch = useAppDispatch();
+  const clips = items ?? evidenceList;
+  const tags = useMemo(() => [...new Set(clips.map((item) => item.tag))], [clips]);
+  const filtered = useMemo(() => clips.filter((item) => !tag || item.tag === tag), [clips, tag]);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const visibleItems = useMemo(
-    () => filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
-    [filtered, currentPage],
+    () => filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+    [filtered, currentPage, pageSize],
   );
 
   return (
@@ -21,7 +20,7 @@ export default function EvidenceGrid({ items = evidenceSeed }) {
       <div className="evidence-content">
         <h2 id="evidence-heading">Evidence</h2>
         <label htmlFor="evidence-filter">Filter by tag</label>
-        <select id="evidence-filter" value={tag} onChange={(event) => { setTag(event.target.value); setPage(1); }}>
+        <select id="evidence-filter" value={tag} onChange={(event) => { dispatch({ type: 'SET_FILTER_TAG', payload: event.target.value }); dispatch({ type: 'SET_CURRENT_PAGE', payload: 1 }); }}>
           <option value="">All tags</option>
           {tags.map((value) => <option key={value} value={value}>{value}</option>)}
         </select>
@@ -31,9 +30,9 @@ export default function EvidenceGrid({ items = evidenceSeed }) {
           </ul>
         ) : <p role="status">No evidence found.</p>}
         <nav className="evidence-pager" aria-label="Evidence pages">
-          <button type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
+          <button type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => dispatch({ type: 'SET_CURRENT_PAGE', payload: currentPage - 1 })}>Previous</button>
           <span aria-live="polite">Page {currentPage} of {totalPages}</span>
-          <button type="button" aria-label="Next page" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
+          <button type="button" aria-label="Next page" disabled={currentPage === totalPages} onClick={() => dispatch({ type: 'SET_CURRENT_PAGE', payload: currentPage + 1 })}>Next</button>
         </nav>
       </div>
     </section>

@@ -1,0 +1,6 @@
+.dashboard { min-height: 100dvh; background: #f8fafc; color: #172033; }
+[data-theme='dark'] .dashboard { background: #111827; color: #f8fafc; }
+.dashboard-header { max-width: 73rem; margin: 0 auto; padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.dashboard-header h1 { font-size: 1.5rem; font-weight: 700; }
+.theme-toggle { min-height: 44px; min-width: 44px; padding: .5rem .75rem; border: 1px solid currentColor; border-radius: .5rem; cursor: pointer; }
+.dashboard :focus-visible { outline: 3px solid #3b82f6; outline-offset: 3px; }
